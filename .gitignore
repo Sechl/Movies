@@ -6,3 +6,6 @@ node_modules
 .env
 dist
 .netlify
+
+# info-car monitor – lokalna konfiguracja z danymi logowania
+info-car-monitor/config.json

@@ -1,0 +1,25 @@
+{
+  "auth": {
+    "_komentarz": "Wybierz JEDEN sposob. mObywatel/Profil Zaufany -> uzyj 'cookie' (najlepsze) albo 'accessToken'. Zwykle konto info-car z haslem -> mozesz uzyc 'username'+'password'.",
+    "cookie": "",
+    "accessToken": "",
+    "username": "",
+    "password": ""
+  },
+  "poll": {
+    "category": "B",
+    "words": [],
+    "daysAhead": 60,
+    "preferredFrom": null,
+    "preferredTo": null,
+    "intervalSeconds": 120
+  },
+  "notify": {
+    "_komentarz": "Skonfiguruj co najmniej jeden kanal. ntfy jest najprostszy: zainstaluj apke ntfy na telefonie i zasubskrybuj swoj temat.",
+    "ntfyTopic": "moj-tajny-temat-egzamin-xyz",
+    "ntfyServer": "https://ntfy.sh",
+    "telegram": { "botToken": "", "chatId": "" },
+    "webhookUrl": "",
+    "notifyExistingOnStart": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "info-car-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Monitor wolnych terminow egzaminu na prawo jazdy (info-car.pl) z powiadomieniami push.",
+  "bin": {
+    "info-car-monitor": "monitor.mjs"
+  },
+  "scripts": {
+    "words": "node monitor.mjs list-words",
+    "check": "node monitor.mjs check",
+    "watch": "node monitor.mjs watch"
+  },
+  "engines": {
+    "node": ">=19"
+  }
+}
