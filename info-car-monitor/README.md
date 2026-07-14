@@ -62,7 +62,8 @@ Monitor sam się loguje i odnawia token.
 
 | Pole | Znaczenie |
 |------|-----------|
-| `category` | Kategoria prawa jazdy, np. `"B"`. |
+| `category` | Kategoria prawa jazdy, np. `"B"`, `"A"`. |
+| `examType` | `"practice"` (tylko praktyczny), `"theory"` (tylko teoretyczny) lub `"any"` (wszystko). |
 | `words` | Lista numerów WORD (z `list-words`), np. `[25, 26]`. |
 | `daysAhead` | Jak daleko w przód sprawdzać (dni). |
 | `preferredFrom` / `preferredTo` | Opcjonalnie zawęź do przedziału, np. `"2026-08-01"` … `"2026-08-31"`. `null` = bez ograniczenia. |
@@ -85,6 +86,27 @@ Jeśli nie ustawisz żadnego kanału, wolne terminy wypisują się tylko na kons
 `notifyExistingOnStart` (domyślnie `false`): przy `false` pierwsze sprawdzenie tylko
 „zapamiętuje" obecne terminy i **nie** wysyła o nich powiadomień – dostajesz sygnał
 dopiero o **nowych** terminach. Ustaw `true`, jeśli chcesz od razu wiedzieć, co jest wolne teraz.
+
+## Na telefonie (Android / Termux)
+
+Na Androidzie da się uruchomić monitor przez **Termux**:
+
+1. Zainstaluj **Termux** z [F-Droid](https://f-droid.org/packages/com.termux/) (wersja z Google Play jest przestarzała).
+2. W Termuksie: `pkg update && pkg install nodejs git`
+3. `git clone <adres-repo> && cd Movies && git checkout claude/appointment-booking-scraper-fx4atj && cd info-car-monitor`
+4. `cp config.example.json config.json` i uzupełnij (edytor: `nano config.json`).
+5. `node monitor.mjs watch`
+6. Żeby Android nie ubił procesu w tle, przytrzymaj wake-lock: w powiadomieniu Termuxa
+   wybierz **Acquire wakelock** i wyłącz optymalizację baterii dla Termuxa.
+
+**Skąd wziąć ciasteczko na telefonie:** ciasteczko sesji jest `HttpOnly`, więc nie odczytasz
+go zwykłą przeglądarką. Użyj **Kiwi Browser** (Android, ma narzędzia deweloperskie jak na
+desktopie): zaloguj się na info-car mObywatelem → menu → *Narzędzia programisty* → zakładka
+**Network** → kliknij żądanie do `info-car.pl` → skopiuj nagłówek `Cookie`.
+
+> Uwaga: telefon bywa zawodny do długiego monitorowania (system usypia aplikacje, bateria).
+> Pewniejsze jest uruchomienie na komputerze/serwerze — **push i tak przychodzi na telefon**
+> przez ntfy, więc alert dostajesz na telefonie niezależnie od tego, gdzie chodzi monitor.
 
 ## Ciągłe działanie
 

@@ -124,6 +124,16 @@ async function cmdListWords(filter) {
   console.log(`\nRazem: ${rows.length}. Użyj liczby z lewej jako "wordId" w config.json.`);
 }
 
+// Filtr typu egzaminu: "practice" (praktyczny), "theory" (teoretyczny) lub "any".
+// Slot "teoria+praktyka" liczy się do obu.
+function matchesExamType(slot, examType) {
+  if (!examType || examType === "any") return true;
+  const k = slot.kinds;
+  if (examType === "practice") return k.includes("praktyczny") || k.includes("teoria+praktyka");
+  if (examType === "theory") return k.includes("teoretyczny") || k.includes("teoria+praktyka");
+  return true;
+}
+
 function withinPreferredRange(slot, poll) {
   if (!poll.preferredFrom && !poll.preferredTo) return true;
   const d = new Date(slot.day);
@@ -191,9 +201,9 @@ async function checkOnce(config, session, seen, notify) {
       }
     }
 
-    const slots = extractFreeSlots(schedule, poll.category).filter((s) =>
-      withinPreferredRange(s, poll),
-    );
+    const slots = extractFreeSlots(schedule, poll.category)
+      .filter((s) => matchesExamType(s, poll.examType))
+      .filter((s) => withinPreferredRange(s, poll));
     const wordName = nameById.get(String(wordId)) || `WORD ${wordId}`;
     for (const slot of slots) {
       const key = slotKey(wordId, slot);

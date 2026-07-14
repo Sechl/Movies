@@ -8,6 +8,7 @@
   },
   "poll": {
     "category": "B",
+    "examType": "any",
     "words": [],
     "daysAhead": 60,
     "preferredFrom": null,
